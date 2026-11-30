@@ -1,0 +1,13 @@
+{
+  "domain": "garage_gym",
+  "name": "Garage Gym",
+  "codeowners": ["@Bruiserbaum"],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/Bruiserbaum/ha-garage-gym",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/Bruiserbaum/ha-garage-gym/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

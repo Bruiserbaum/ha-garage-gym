@@ -1,0 +1,65 @@
+{
+  "entity": {
+    "button": {
+      "warm_up_now": {
+        "default": "mdi:radiator"
+      },
+      "cancel_warm_up": {
+        "default": "mdi:radiator-off"
+      },
+      "run_setup_check": {
+        "default": "mdi:clipboard-check"
+      }
+    },
+    "number": {
+      "workout_temperature": {
+        "default": "mdi:dumbbell"
+      },
+      "cutoff": {
+        "default": "mdi:thermometer-alert"
+      },
+      "freeze_on_below": {
+        "default": "mdi:snowflake-thermometer"
+      }
+    },
+    "sensor": {
+      "heater_status": {
+        "default": "mdi:radiator"
+      },
+      "warmup_starts": {
+        "default": "mdi:clock-start"
+      },
+      "heat_rate": {
+        "default": "mdi:chart-line"
+      },
+      "setup_check": {
+        "default": "mdi:clipboard-check"
+      },
+      "timer_status": {
+        "default": "mdi:timer-outline"
+      }
+    },
+    "switch": {
+      "automatic_control": {
+        "default": "mdi:home-thermometer"
+      },
+      "freeze_protection": {
+        "default": "mdi:snowflake-alert"
+      },
+      "workout_warmup": {
+        "default": "mdi:weight-lifter"
+      },
+      "timer_enabled": {
+        "default": "mdi:timer",
+        "state": {
+          "off": "mdi:timer-off"
+        }
+      }
+    },
+    "time": {
+      "workout_time": {
+        "default": "mdi:clock-outline"
+      }
+    }
+  }
+}

@@ -1,0 +1,280 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Garage Gym",
+        "description": "A garage heater with freeze protection, an overheat cutoff and workout warm-up. Add timers (ice bath, sauna) after setup.",
+        "data": {
+          "name": "Name",
+          "temperature_sensor": "Garage temperature sensor",
+          "heater": "Heater"
+        },
+        "data_description": {
+          "heater": "A switch or smart plug that runs the heater (or a climate entity)."
+        }
+      },
+      "settings": {
+        "title": "Heater settings",
+        "data": {
+          "freeze_protection": "Freeze protection",
+          "freeze_on_below": "Heat when it drops to",
+          "freeze_off_at": "Stop freeze heating at",
+          "cutoff": "Overheat cutoff",
+          "workout_warmup": "Warm up for workouts",
+          "days": "Workout days",
+          "workout_time": "Workout time",
+          "workout_temperature": "Workout temperature",
+          "workout_minutes": "Workout length",
+          "max_warmup_minutes": "Longest warm-up",
+          "max_run_hours": "Longest heater run",
+          "stale_minutes": "Sensor silent for"
+        },
+        "data_description": {
+          "freeze_protection": "Keep the garage above freezing in winter (pipes, water, equipment).",
+          "freeze_on_below": "For example 35°F.",
+          "freeze_off_at": "A few degrees higher, so it doesn't click on and off.",
+          "cutoff": "The heater is always switched off at or above this, whatever else is going on. For example 65°F.",
+          "workout_warmup": "Start heating early enough that the garage is warm at workout time.",
+          "workout_time": "When you start training.",
+          "workout_temperature": "Warm enough to train. Must be below the cutoff.",
+          "workout_minutes": "The heater holds the temperature this long after workout time.",
+          "max_warmup_minutes": "Never start heating more than this long before a workout.",
+          "max_run_hours": "Safety: after this long running straight, the heater rests for 30 minutes.",
+          "stale_minutes": "If the temperature sensor goes quiet this long, the heater is kept off."
+        }
+      }
+    },
+    "error": {
+      "off_above_on": "Must be higher than the 'heat when it drops to' temperature.",
+      "cutoff_too_low": "The cutoff must be above the freeze protection temperatures.",
+      "target_above_cutoff": "The workout temperature must be below the cutoff.",
+      "no_days": "Pick at least one day.",
+      "required": "Required.",
+      "same_time": "On and off can't be the same time.",
+      "condition_incomplete": "Pick the sensor and a value, or set the condition to Always."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Garage Gym",
+        "menu_options": {
+          "settings": "Heater settings",
+          "devices": "Sensor and heater"
+        }
+      },
+      "settings": {
+        "title": "Heater settings",
+        "data": {
+          "freeze_protection": "Freeze protection",
+          "freeze_on_below": "Heat when it drops to",
+          "freeze_off_at": "Stop freeze heating at",
+          "cutoff": "Overheat cutoff",
+          "workout_warmup": "Warm up for workouts",
+          "days": "Workout days",
+          "workout_time": "Workout time",
+          "workout_temperature": "Workout temperature",
+          "workout_minutes": "Workout length",
+          "max_warmup_minutes": "Longest warm-up",
+          "max_run_hours": "Longest heater run",
+          "stale_minutes": "Sensor silent for"
+        },
+        "data_description": {
+          "freeze_protection": "Keep the garage above freezing in winter (pipes, water, equipment).",
+          "freeze_on_below": "For example 35°F.",
+          "freeze_off_at": "A few degrees higher, so it doesn't click on and off.",
+          "cutoff": "The heater is always switched off at or above this, whatever else is going on. For example 65°F.",
+          "workout_warmup": "Start heating early enough that the garage is warm at workout time.",
+          "workout_time": "When you start training.",
+          "workout_temperature": "Warm enough to train. Must be below the cutoff.",
+          "workout_minutes": "The heater holds the temperature this long after workout time.",
+          "max_warmup_minutes": "Never start heating more than this long before a workout.",
+          "max_run_hours": "Safety: after this long running straight, the heater rests for 30 minutes.",
+          "stale_minutes": "If the temperature sensor goes quiet this long, the heater is kept off."
+        }
+      },
+      "devices": {
+        "title": "Sensor and heater",
+        "data": {
+          "temperature_sensor": "Garage temperature sensor",
+          "heater": "Heater"
+        },
+        "data_description": {
+          "heater": "A switch or smart plug that runs the heater (or a climate entity)."
+        }
+      }
+    },
+    "error": {
+      "off_above_on": "Must be higher than the 'heat when it drops to' temperature.",
+      "cutoff_too_low": "The cutoff must be above the freeze protection temperatures.",
+      "target_above_cutoff": "The workout temperature must be below the cutoff.",
+      "no_days": "Pick at least one day.",
+      "required": "Required.",
+      "same_time": "On and off can't be the same time.",
+      "condition_incomplete": "Pick the sensor and a value, or set the condition to Always."
+    }
+  },
+  "config_subentries": {
+    "timer": {
+      "entry_type": "Timer",
+      "initiate_flow": {
+        "user": "Add timer"
+      },
+      "step": {
+        "user": {
+          "title": "Timer",
+          "description": "Run a device part of the day: an ice bath pump in the morning, a sauna in the evening.",
+          "data": {
+            "name": "Name",
+            "entity": "Device",
+            "on_time": "On at",
+            "off_time": "Off at",
+            "days": "Days",
+            "condition_sensor": "Only while this sensor…",
+            "condition": "…is",
+            "condition_value": "Value",
+            "max_minutes": "Longest run"
+          },
+          "data_description": {
+            "name": "For example Ice bath pump or Sauna.",
+            "entity": "The switch or plug that runs it.",
+            "off_time": "Can be after midnight.",
+            "condition_sensor": "Optional, e.g. the ice bath water temperature.",
+            "condition": "Run the pump only while the water is above 40°F, for example.",
+            "max_minutes": "Safety: switch off after this many minutes on, even by hand. 0 for no limit."
+          }
+        },
+        "reconfigure": {
+          "title": "Timer",
+          "data": {
+            "name": "Name",
+            "entity": "Device",
+            "on_time": "On at",
+            "off_time": "Off at",
+            "days": "Days",
+            "condition_sensor": "Only while this sensor…",
+            "condition": "…is",
+            "condition_value": "Value",
+            "max_minutes": "Longest run"
+          },
+          "data_description": {
+            "name": "For example Ice bath pump or Sauna.",
+            "entity": "The switch or plug that runs it.",
+            "off_time": "Can be after midnight.",
+            "condition_sensor": "Optional, e.g. the ice bath water temperature.",
+            "condition": "Run the pump only while the water is above 40°F, for example.",
+            "max_minutes": "Safety: switch off after this many minutes on, even by hand. 0 for no limit."
+          }
+        }
+      },
+      "error": {
+        "off_above_on": "Must be higher than the 'heat when it drops to' temperature.",
+        "cutoff_too_low": "The cutoff must be above the freeze protection temperatures.",
+        "target_above_cutoff": "The workout temperature must be below the cutoff.",
+        "no_days": "Pick at least one day.",
+        "required": "Required.",
+        "same_time": "On and off can't be the same time.",
+        "condition_incomplete": "Pick the sensor and a value, or set the condition to Always."
+      },
+      "abort": {
+        "reconfigure_successful": "Saved."
+      }
+    }
+  },
+  "selector": {
+    "days": {
+      "options": {
+        "mon": "Monday",
+        "tue": "Tuesday",
+        "wed": "Wednesday",
+        "thu": "Thursday",
+        "fri": "Friday",
+        "sat": "Saturday",
+        "sun": "Sunday"
+      }
+    },
+    "condition": {
+      "options": {
+        "none": "Always (no sensor)",
+        "above": "Above",
+        "below": "Below"
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "warm_up_now": {
+        "name": "Warm up now"
+      },
+      "cancel_warm_up": {
+        "name": "Cancel warm-up"
+      },
+      "run_setup_check": {
+        "name": "Run setup check"
+      }
+    },
+    "number": {
+      "workout_temperature": {
+        "name": "Workout temperature"
+      },
+      "cutoff": {
+        "name": "Overheat cutoff"
+      },
+      "freeze_on_below": {
+        "name": "Freeze protection temperature"
+      }
+    },
+    "sensor": {
+      "heater_status": {
+        "name": "Heater status",
+        "state": {
+          "off": "Off",
+          "no_reading": "No reading (off)",
+          "cutoff": "Cutoff (off)",
+          "resting": "Resting (off)",
+          "freeze": "Freeze protection",
+          "warmup": "Warming up",
+          "workout": "Workout",
+          "boost": "Warm up now",
+          "idle": "Idle"
+        }
+      },
+      "warmup_starts": {
+        "name": "Warm-up starts"
+      },
+      "heat_rate": {
+        "name": "Heat-up rate"
+      },
+      "setup_check": {
+        "name": "Setup check",
+        "state": {
+          "ok": "All good",
+          "warning": "Check report",
+          "problem": "Problem"
+        }
+      },
+      "timer_status": {
+        "name": "Status"
+      }
+    },
+    "switch": {
+      "automatic_control": {
+        "name": "Automatic control"
+      },
+      "freeze_protection": {
+        "name": "Freeze protection"
+      },
+      "workout_warmup": {
+        "name": "Workout warm-up"
+      },
+      "timer_enabled": {
+        "name": "Enabled"
+      }
+    },
+    "time": {
+      "workout_time": {
+        "name": "Workout time"
+      }
+    }
+  }
+}
